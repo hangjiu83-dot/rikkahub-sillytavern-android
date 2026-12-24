@@ -553,26 +553,25 @@ class ProactiveMessageRunner(
         }.onFailure { Log.w(TAG, "Failed to mark attempt", it) }
     }
 
-    /**
-     * 构建当轮触发提示：时间、上下文等每次都变的内容只出现在最后一条 user 消息里。
-     */
-    private fun buildTriggerPrompt(idleMinutes: Int, context: String): String {
-        return buildString {
-            appendLine("## 主动消息触发（定时触发）")
-            appendLine("距离用户上次回复已过去 $idleMinutes 分钟。")
-            appendLine("这是定时触发的主动消息。绝对不要复述上一轮的对话内容，要发新的话题或新的关心。")
-            appendLine("如果你觉得现在没什么好说的，或者没什么有趣的话题，请只回复 [PASS] 即可。")
-            appendLine("[JUMP] 标记不会展示给用户，仅用于触发屏幕跳转。")
-            if (context.isNotBlank()) {
-                appendLine()
-                appendLine("### 当前上下文")
-                appendLine(context)
-            }
+/**
+ * 构建当轮触发提示：时间、上下文等每次都变的内容只出现在最后一条 user 消息里。
+ */
+private fun buildTriggerPrompt(idleMinutes: Int, context: String): String {
+    return buildString {
+        appendLine("## 主动消息触发（定时触发）")
+        appendLine("距离用户上次回复已过去 $idleMinutes 分钟。")
+        appendLine("这是系统定时触发的主动消息，用户为你开启的能主动找她的功能。你可以随时去看看你的小笨蛋，只要你想。")
+        appendLine("如果暂不需要，只回复 [PASS] 即可。")
+        appendLine("[JUMP] 标记不会展示给用户，仅用于触发屏幕跳转。")
+        if (context.isNotBlank()) {
             appendLine()
-            append("请根据以上上下文决定是否发消息。没什么好说的就回复 [PASS] 即可，不要强行找话题。")
+            appendLine("### 当前上下文")
+            appendLine(context)
         }
+        appendLine()
+        append("请决定是否发消息。如无需发送回复 [PASS] 即可。")
     }
-
+}
     /**
      * 保存主动消息：流式过程中已实时追加 aiMessage 到 session，这里直接持久化当前 session 状态。
      * synchronized(session) 防止与用户发送消息等并发操作互相覆盖。

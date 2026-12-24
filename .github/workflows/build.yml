@@ -52,7 +52,7 @@ jobs:
         run: |
           chmod +x gradlew
           rm -rf app/build/python/  # 清理之前失败构建的脏缓存
-          ./gradlew assembleRelease -x :web:buildWebUi --no-build-cache --stacktrace 2>&1 | tee build.log
+          ./gradlew assembleDebug -x :web:buildWebUi --no-build-cache --stacktrace 2>&1 | tee build.log
           exit ${PIPESTATUS[0]}
       # AGP 9 已移除 applicationVariants，无法在 Gradle 里改产物名，改在这里重命名。
       # 默认名 app-release.apk 不带版本号，分批下载时容易和旧版本混淆。

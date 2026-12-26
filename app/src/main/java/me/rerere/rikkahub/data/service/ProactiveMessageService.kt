@@ -295,7 +295,7 @@ class ProactiveMessageService : KoinComponent {
         sb.appendLine("当前时间: ${sdf.format(java.util.Date(rounded))}")
 
         sb.appendLine()
-        sb.appendLine("请结合以上上下文，说你想说的。")
+        sb.appendLine("近期聊天记录如上。")
         return sb.toString()
     }
 

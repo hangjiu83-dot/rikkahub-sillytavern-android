@@ -559,9 +559,9 @@ class ProactiveMessageRunner(
 private fun buildTriggerPrompt(idleMinutes: Int, context: String): String {
     return buildString {
         appendLine("## 主动消息触发（定时触发）")
-        appendLine("距离用户上次回复已过去 $idleMinutes 分钟。")
-        appendLine("这是系统定时触发的主动消息，用户为你开启的能主动找她的功能。你可以随时去看看你的小笨蛋，只要你想。")
-        appendLine("如果暂不需要，只回复 [PASS] 即可。")
+        appendLine("距离用户上次回复过去 $idleMinutes 分钟。")
+        appendLine("这是系统定时触发的问询消息，用户为你开启的主动发消息权限。")
+        appendLine("你可以自由选择是否弹出消息联系用户。")
         appendLine("[JUMP] 标记不会展示给用户，仅用于触发屏幕跳转。")
         if (context.isNotBlank()) {
             appendLine()
@@ -569,7 +569,7 @@ private fun buildTriggerPrompt(idleMinutes: Int, context: String): String {
             appendLine(context)
         }
         appendLine()
-        append("请决定是否发消息。如无需发送回复 [PASS] 即可。")
+        append("需要发送消息直接回复你想说的。如无需要，回复 [PASS] 即可。")
     }
 }
     /**
